@@ -1,67 +1,35 @@
-# Excel Dato Kolonne Sammenligner
+# Datosjekker
 
-Et Python-basert GUI-program for å sammenligne dato-kolonner fra flere Excel-filer og rapportere eventuelle overlappende datoer. Programmet skriver resultatene til en oversiktelig tekstfil som kan brukes til videre analyse.
+Sammenligner datokolonner fra to eller flere Excel-arbeidsbøker og skriver en tekstrapport med datoer som går igjen i hvert filpar.
 
-## Funksjonalitet
-- **Velg flere Excel-filer**: Brukeren kan velge to eller flere Excel-filer som inneholder en kolonne med datoer som skal sammenlignes.
-- **Dato-sammenligning**: Programmet sammenligner dato-kolonnene på tvers av de valgte filene og finner overlappende datoer.
-- **Rapportgenerering**: Eventuelle overlappende datoer skrives til en rapportfil (`rapport_over_dato_kraesjer.txt`), der det spesifiseres hvilke datoer som overlapper mellom hvilke filer.
-- **Visuell tilbakemelding**: Brukeren får en melding om at rapporten er lagret og hvor rapporten er lagret på disken.
+## Kom i gang
 
-## Krav
-- Python 3.x
-- Følgende Python-pakker:
-  - `pandas`
-  - `tkinter` (vanligvis inkludert i standard Python-distribusjonen)
-  - `Pillow` (for å vise logoen)
-  - `openpyxl` (for å lese Excel-filer)
+Klon prosjektet, gå til prosjektmappen og bruk Python 3.11 eller nyere:
 
-Installer nødvendige pakker ved å kjøre:
-```bash
-pip install pandas pillow openpyxl
+```sh
+git clone https://github.com/mblystad/Datosjekker.git
+cd Datosjekker
+python -m venv .venv
 ```
 
-## Hvordan bruke
+Aktiver miljøet med `source .venv/bin/activate` på macOS/Linux eller `.\.venv\Scripts\Activate.ps1` i Windows PowerShell. Installer pakkene og prøv de syntetiske demoarbeidsbøkene:
 
-1. **Kjør programmet**: 
-   - Kjør Python-filen som inneholder programmet. Dette vil åpne et GUI-vindu der du kan velge Excel-filer.
-   
-2. **Velg Excel-filer**:
-   - Klikk på "Bla gjennom"-knappene for å velge Excel-filer med dato-kolonner. Programmet tillater deg å velge flere filer (standard satt til 3, men dette kan enkelt utvides i koden).
-
-3. **Start sammenligningen**:
-   - Klikk på "Sammenlign Datoer"-knappen. Programmet vil sammenligne dato-kolonnene fra filene.
-   
-4. **Resultater**:
-   - Hvis det er overlappende datoer, vil disse skrives til en rapport i filen `rapport_over_dato_kraesjer.txt`. Brukeren får en melding om hvor rapporten er lagret.
-   
-## Rapportfil
-Rapportfilen genereres som `rapport_over_dato_kraesjer.txt` i samme katalog som programmet. Filen vil inneholde:
-
-- Hvis du sammenligner to filer, vil den vise hvilke datoer som kræsjer.
-- Hvis du sammenligner flere filer, vil den vise hvilke datoer som kræsjer mellom hvilke filer.
-
-Eksempel på innhold i rapportfilen:
-```
-Overlappende datoer mellom fil1.xlsx og fil2.xlsx:
-Rad 1: 2024-01-15
-Rad 2: 2024-02-28
-
-Overlappende datoer mellom fil1.xlsx og fil3.xlsx:
-Rad 1: 2024-03-12
-Rad 2: 2024-04-19
-
-Ingen overlappende datoer mellom fil2.xlsx og fil3.xlsx.
+```sh
+python -m pip install -r requirements.txt
+python examples/create_demo.py
+python main.py examples/demo-1.xlsx examples/demo-2.xlsx
 ```
 
-## Tilpasninger
-- **Antall filer**: Du kan enkelt utvide antall filer som kan sammenlignes ved å justere `for i in range(3)`-loopen i GUI-koden. Øk verdien for å tillate flere filvalg.
-- **Kolonnenavn**: Programmet antar at kolonnen med datoer heter "Dato". Hvis kolonnen har et annet navn, må du oppdatere dette i `compare_dates`-funksjonen i koden.
+Rapporten `rapport_over_dato_kraesjer.txt` opprettes i arbeidsmappen og skal vise én felles dato, `2026-01-15`. Bruk `--output sti/rapport.txt` for et annet filnavn i en mappe som allerede finnes. Rapporter med samme filnavn blir overskrevet.
 
-## Feilhåndtering
-- Hvis det oppstår en feil under kjøringen (f.eks. feil filformat eller manglende kolonner), vil en feilmelding vises i et popup-vindu.
+## Bruk egne filer
+
+- Bruk `.xlsx`-filer med overskriften `Dato` i første regneark. Kolonnen kan stå hvor som helst, også først eller alene.
+- Datoer kan være Excel-datoer eller tekst skrevet som `ÅÅÅÅ-MM-DD` eller `DD.MM.ÅÅÅÅ`. Klokkeslett i Excel-datoer blir ignorert. Tomme celler hoppes over, og hver felles dato vises én gang per filpar.
+- Kjør `python main.py` for å velge to eller tre filer i grafisk visning. Det krever Tk (vanligvis `python3-tk` på Debian/Ubuntu) og et grafisk skrivebord. Med filnavn på kommandolinjen trenger du ikke Tk eller Excel.
+
+Kjør kontrollene med `python -m unittest discover -s tests -v`.
 
 ## Lisens
-Dette prosjektet er lisensiert under MIT-lisensen. 
 
-********MHB********
+Den eksisterende prosjektdokumentasjonen oppgir MIT-lisensen.
